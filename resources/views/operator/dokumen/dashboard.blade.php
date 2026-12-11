@@ -179,7 +179,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td class="dt-control">
                             <i class="fas fa-caret-right text-primary expand-icon mr-2"></i>
-                            <strong>{{ $d->mahasiswa->nama ?? 'Data Mhs tidak tersedia' }}</strong>
+                            <strong>{{ $d->mahasiswa?->nama ?? 'Data Mhs tidak tersedia' }}</strong>
 
                             <!-- Hidden actions container for JavaScript to render inside the child row -->
                             <div class="row-actions d-none">
@@ -217,19 +217,19 @@
                                 @endif
                             </div>
                         </td>
-                        <td>{{ $d->mahasiswa->nim }}</td>
-                        <td>{{ optional($d->mahasiswa->programStudi)->nama_prodi ?? '-' }}</td>
+                        <td>{{ $d->mahasiswa?->nim ?? '-' }}</td>
+                        <td>{{ $d->mahasiswa?->programStudi?->nama_prodi ?? '-' }}</td>
                         <td>
-                            @if ($d->mahasiswa->whatsapp)
+                            @if ($d->mahasiswa?->whatsapp)
                             @php
-                            $waClean = preg_replace('/[^0-9]/', '', $d->mahasiswa->whatsapp);
+                            $waClean = preg_replace('/[^0-9]/', '', $d->mahasiswa?->whatsapp ?? '');
                             if (str_starts_with($waClean, '0')) {
                             $waClean = '62' . substr($waClean, 1);
                             }
                             @endphp
                             <a href="https://wa.me/{{ $waClean }}" target="_blank"
                                 class="btn btn-outline-success btn-sm">
-                                <i class="fab fa-whatsapp"></i> {{ $d->mahasiswa->whatsapp }}
+                                <i class="fab fa-whatsapp"></i> {{ $d->mahasiswa?->whatsapp ?? '-' }}
                             </a>
                             @else
                             <span class="text-muted">-</span>
